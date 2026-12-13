@@ -1,0 +1,7 @@
+# Dependencies for running lg_server.py in mock mode (LG_MOCK=1) and lg_client.py.
+# Real mode also needs PyTorch + seamless_communication on a GPU machine:
+# see software/notebooks/LinguaGlass_Seamless_EN_VI_test.ipynb.
+fastapi
+uvicorn[standard]
+websockets
+numpy

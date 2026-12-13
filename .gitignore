@@ -1,0 +1,11 @@
+# Audio test files and outputs
+*.wav
+
+# Logs
+server.log
+
+# Python
+__pycache__/
+
+# Jupyter
+.ipynb_checkpoints/
