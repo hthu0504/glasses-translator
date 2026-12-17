@@ -1,0 +1,25 @@
+menu "LinguaGlass settings"
+    config LG_WIFI_SSID
+        string "Wi-Fi SSID (2.4 GHz)"
+        default ""
+    config LG_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+    config LG_SERVER_URI
+        string "WebSocket server URI (trusted LAN)"
+        default "ws://192.168.1.100:8000/ws"
+    choice LG_MODE
+        prompt "Operation mode"
+        default LG_MIC_TEST
+        config LG_MIC_TEST
+            bool "Microphone level test (no network)"
+        config LG_SPEAKER_TEST
+            bool "Quiet speaker tone test (no network)"
+        config LG_STREAM
+            bool "Push-to-talk WebSocket streaming"
+    endchoice
+    config LG_PLAYBACK_DIVISOR
+        int "Playback attenuation divisor (larger = quieter)"
+        range 1 64
+        default 8
+endmenu
