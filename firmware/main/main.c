@@ -263,11 +263,22 @@ static void stream_loop(void) {
         if(!n) vTaskDelay(pdMS_TO_TICKS(5));
     }
 }
+esp_err_t lg_camera_test(void);
+
 void app_main(void) {
 #if defined(CONFIG_LG_MIC_TEST)
     mic_init(); mic_test();
+
 #elif defined(CONFIG_LG_SPEAKER_TEST)
     speaker_init(); speaker_test();
+
+#elif defined(CONFIG_LG_CAMERA_TEST)
+    esp_err_t err = lg_camera_test();
+
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Camera test failed: %d", (int)err);
+    }
+
 #else
     if(!strlen(CONFIG_LG_WIFI_SSID)) {ESP_LOGE(TAG,"Set Wi-Fi SSID in menuconfig first");return;}
     esp_err_t e=nvs_flash_init();

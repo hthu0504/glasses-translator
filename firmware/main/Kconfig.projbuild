@@ -15,8 +15,10 @@ menu "LinguaGlass settings"
             bool "Microphone level test (no network)"
         config LG_SPEAKER_TEST
             bool "Quiet speaker tone test (no network)"
-        config LG_STREAM
+               config LG_STREAM
             bool "Push-to-talk WebSocket streaming"
+        config LG_CAMERA_TEST
+            bool "Camera JPEG test (no network)"
     endchoice
     config LG_PLAYBACK_DIVISOR
         int "Playback attenuation divisor (larger = quieter)"
